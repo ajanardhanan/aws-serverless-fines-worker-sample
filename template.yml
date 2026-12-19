@@ -1,0 +1,116 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: 'AWS::Serverless-2016-10-31'
+Description: >
+  Library Fines Ledger Worker — Async SNS -> SQS worker with AWS-native SNS Subscription
+  Filter Policy (zero queue draining between baseline and ephemeral sandboxes) + DynamoDB
+  Fines Ledger + CockroachDB Settlement Ledger.
+
+Parameters:
+  Stage:
+    Type: String
+    Default: staging
+  SandboxId:
+    Type: String
+    Default: ''
+    Description: Empty for stable baseline; set to e.g. pr-42 for ephemeral PR worker.
+  DomainEventsTopicArn:
+    Type: String
+    Description: ARN of the shared baseline library-domain-events SNS Topic
+  MembersApiBaseUrl:
+    Type: String
+    Description: Base URL of Members API (baseline or Istio internal DNS)
+
+Conditions:
+  IsEphemeral: !Not [!Equals [!Ref SandboxId, '']]
+
+Resources:
+  FinesDeadLetterQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !If [IsEphemeral, !Sub 'fines-worker-${SandboxId}-dlq', !Sub 'fines-worker-${Stage}-dlq']
+
+  FinesWorkerQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !If [IsEphemeral, !Sub 'fines-worker-${SandboxId}-queue', !Sub 'fines-worker-${Stage}-queue']
+      VisibilityTimeout: 60
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt FinesDeadLetterQueue.Arn
+        maxReceiveCount: 3
+
+  FinesWorkerQueuePolicy:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues: [!Ref FinesWorkerQueue]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: sns.amazonaws.com }
+            Action: sqs:SendMessage
+            Resource: !GetAtt FinesWorkerQueue.Arn
+            Condition:
+              ArnEquals:
+                aws:SourceArn: !Ref DomainEventsTopicArn
+
+  # AWS-Native SNS Subscription Filter Policy — ZERO competing-consumer draining!
+  FinesTopicSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Ref DomainEventsTopicArn
+      Protocol: sqs
+      Endpoint: !GetAtt FinesWorkerQueue.Arn
+      FilterPolicyScope: MessageAttributes
+      FilterPolicy: !If
+        - IsEphemeral
+        - sandbox_id: [!Ref SandboxId]
+          event_type: [LoanReturned, LoanOverdue]
+        - sandbox_id: [{ exists: false }]
+          event_type: [LoanReturned, LoanOverdue]
+
+  FinesLedgerTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !If [IsEphemeral, !Sub '${SandboxId}_fines_ledger', !Sub '${Stage}_fines_ledger']
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: fineId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: fineId
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expiresAtEpoch
+        Enabled: true
+
+  FinesWorkerFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Format: cjs
+        Minify: true
+        Target: 'es2022'
+        EntryPoints: [index.ts]
+    Properties:
+      FunctionName: !If [IsEphemeral, !Sub 'fines-worker-${SandboxId}', !Sub '${Stage}-fines-worker']
+      CodeUri: src/
+      Handler: index.handler
+      Runtime: nodejs24.x
+      Environment:
+        Variables:
+          SANDBOX_ID: !Ref SandboxId
+          FINES_TABLE: !Ref FinesLedgerTable
+          MEMBERS_API_BASE_URL: !Ref MembersApiBaseUrl
+          DOMAIN_EVENTS_TOPIC_ARN: !Ref DomainEventsTopicArn
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref FinesLedgerTable
+        - SNSPublishMessagePolicy:
+            TopicName: library-domain-events
+      Events:
+        SqsTrigger:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt FinesWorkerQueue.Arn
+            BatchSize: 5

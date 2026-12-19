@@ -1,0 +1,16 @@
+name: fines-worker
+domain: ledger
+kind: sns-sqs-worker
+runtime: dual
+dependsOn:
+  - members-api
+subscribesTopic: library-domain-events
+baselineQueueName: fines-worker-baseline-queue
+publishesTopics:
+  - library-domain-events
+dataStores:
+  - engine: dynamodb
+    name: fines_ledger
+  - engine: cockroachdb
+    name: ledger_settlements
+    clusterId: pismo-crdb-dev
