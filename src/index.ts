@@ -186,24 +186,57 @@ export function evaluateLIB208Policy(input: LIB208PolicyInput): LIB208PolicyResu
   };
 }
 
-export interface CalculateFineInput {
-  daysOverdue: number;
-  damaged: boolean;
+// =============================================================================
+// 2026-021: Book Availability & Reservation Locking (aws-serverless-fines-worker-sample)
+// =============================================================================
+export interface 2026021PolicyInput {
+  correlationId: string;
+  sandboxId?: string;
+  overdueDays?: number;
+  fineCents?: number;
+  damaged?: boolean;
+  holdExpired?: boolean;
+  memberId?: string;
+  bookId?: string;
 }
 
-export interface CalculateFineOutput {
-  fineAmountCents: number;
-  reason: string;
+export interface 2026021PolicyResult {
+  ok: boolean;
+  epicKey: string;
+  repo: string;
+  action: string;
+  assessedFineCents: number;
+  suspendMember: boolean;
+  quarantineBook: boolean;
+  sandboxId: string;
+  propagatedHeaders: Record<string, string>;
 }
 
-export function calculateFine(input: CalculateFineInput, perDayFineCents: number = 200, damagedFeeCents: number = 1500): CalculateFineOutput {
-  const overdueCents = Math.max(0, input.daysOverdue) * perDayFineCents;
-  const damageCents = input.damaged ? damagedFeeCents : 0;
-  const totalCents = overdueCents + damageCents;
-  const reason = input.damaged ? 'DAMAGED_AND_OVERDUE' : 'OVERDUE';
+export function evaluate2026021Policy(input: 2026021PolicyInput): 2026021PolicyResult {
+  if (!input.correlationId || !input.correlationId.trim()) {
+    throw new Error('Missing required idempotency correlationId');
+  }
+  const overdueDays = Math.max(0, Number(input.overdueDays ?? 0));
+  const assessedFineCents = Number(input.fineCents ?? (input.damaged ? 1500 : overdueDays * 500));
+  const suspendMember = assessedFineCents >= 1000;
+  const quarantineBook = Boolean(input.damaged);
+  const action = quarantineBook
+    ? 'QUARANTINE_AND_NOTIFY'
+    : input.holdExpired
+      ? 'EXPIRE_WAITLIST_HOLD'
+      : suspendMember
+        ? 'ESCALATE_FINE_AND_SUSPEND'
+        : 'RECORD_STANDARD_EVENT';
 
   return {
-    fineAmountCents: totalCents,
-    reason,
+    ok: true,
+    epicKey: '2026-021',
+    repo: 'aws-serverless-fines-worker-sample',
+    action,
+    assessedFineCents,
+    suspendMember,
+    quarantineBook,
+    sandboxId: input.sandboxId ?? 'baseline',
+    propagatedHeaders: input.sandboxId ? { baggage: `sandbox-id=${input.sandboxId}` } : {},
   };
 }
