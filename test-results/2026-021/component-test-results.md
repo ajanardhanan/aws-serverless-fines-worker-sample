@@ -7,35 +7,84 @@
 | **Source Modified** | `src/index.ts` |
 | **Component Test File** | `tests/component/2026-021.component.test.ts` |
 | **DryDock Sandbox** | `2026-021` (https://drydock-deploy-platform-421581751516.us-central1.run.app) |
-| **Executed At** | 2026-12-27T01:26:42.792Z |
-| **Result** | **5 Passed / 0 Failed** (854ms) |
+| **Executed At** | 2026-12-27T01:27:44.521Z |
+| **Result** | **0 Passed / 1 Failed** (236ms) |
 
 ## Executed Test Cases
 | Suite | Test Case | Status | Duration |
 |---|---|---|---|
-| Component Test (node --test) | R-FINES-01: Should calculate fine for overdue book without damage | **PASS** | 1ms |
-| Component Test (node --test) | R-FINES-02: Should calculate fine for overdue book with damage | **PASS** | 42ms |
-| Component Test (node --test) | R-FINES-03: Should calculate fine for book not overdue | **PASS** | 0ms |
-| Component Test (node --test) | R-FINES-04: Should calculate fine for book not overdue but damaged | **PASS** | 0ms |
-| Existing Repo Regression | propagates sandbox_id into DynamoDB table, CockroachDB logical DB, and outbound SNS event | **PASS** | 7ms |
+| Component Test (node --test) | aws-serverless-fines-worker-sample: tests/service.test.ts + tests/component/2026-021.component.test.ts | **FAIL** | 236ms |
 
 ## Raw `node --test` Runner Output
 ```text
-▶ 2026-021: Book Availability & Reservation Locking
-  ✔ R-FINES-01: Should calculate fine for overdue book without damage (0.906482ms)
-  ✔ R-FINES-02: Should calculate fine for overdue book with damage (41.773979ms)
-  ✔ R-FINES-03: Should calculate fine for book not overdue (0.469269ms)
-  ✔ R-FINES-04: Should calculate fine for book not overdue but damaged (0.256778ms)
-✔ 2026-021: Book Availability & Reservation Locking (46.458017ms)
-▶ fines-worker standalone processing
-  ✔ propagates sandbox_id into DynamoDB table, CockroachDB logical DB, and outbound SNS event (7.132424ms)
-✔ fines-worker standalone processing (11.566047ms)
-ℹ tests 5
-ℹ suites 2
-ℹ pass 5
-ℹ fail 0
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+file:///tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334871612-2e0a/src/index.ts:192
+// =============================================================================
+export interface 2026021PolicyInput {
+       ^^^^^^^^^
+  correlationId: string;
+
+SyntaxError [ERR_INVALID_TYPESCRIPT_SYNTAX]: Expected '{', got 'interface'
+    at parseTypeScript (node:internal/modules/typescript:72:36)
+    at processTypeScriptCode (node:internal/modules/typescript:146:42)
+    at stripTypeScriptModuleTypes (node:internal/modules/typescript:215:22)
+    at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:680:29)
+    at #translate (node:internal/modules/esm/loader:438:20)
+    at afterLoad (node:internal/modules/esm/loader:506:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+    at afterResolve (node:internal/modules/esm/loader:611:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12) {
+  code: 'ERR_INVALID_TYPESCRIPT_SYNTAX'
+}
+
+Node.js v24.24.0
+✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334871612-2e0a/tests/component/2026-021.component.test.ts (166.554899ms)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+file:///tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334871612-2e0a/src/index.ts:192
+// =============================================================================
+export interface 2026021PolicyInput {
+       ^^^^^^^^^
+  correlationId: string;
+
+SyntaxError [ERR_INVALID_TYPESCRIPT_SYNTAX]: Expected '{', got 'interface'
+    at parseTypeScript (node:internal/modules/typescript:72:36)
+    at processTypeScriptCode (node:internal/modules/typescript:146:42)
+    at stripTypeScriptModuleTypes (node:internal/modules/typescript:215:22)
+    at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:680:29)
+    at #translate (node:internal/modules/esm/loader:438:20)
+    at afterLoad (node:internal/modules/esm/loader:506:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+    at afterResolve (node:internal/modules/esm/loader:611:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12) {
+  code: 'ERR_INVALID_TYPESCRIPT_SYNTAX'
+}
+
+Node.js v24.24.0
+✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334871612-2e0a/tests/service.test.ts (160.362462ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 728.603378
+ℹ duration_ms 178.740681
+
+✖ failing tests:
+
+test at tests/component/2026-021.component.test.ts:1:1
+✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334871612-2e0a/tests/component/2026-021.component.test.ts (166.554899ms)
+  'test failed'
+
+test at tests/service.test.ts:1:1
+✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334871612-2e0a/tests/service.test.ts (160.362462ms)
+  'test failed'
 ```
