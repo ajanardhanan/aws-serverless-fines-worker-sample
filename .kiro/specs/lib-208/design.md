@@ -1,4 +1,4 @@
-# Design — LIB-208: Scheduled Recall & Branch Maintenance Closure (Forced Early Return + Bulk Due-Date Extension
+# Design — LIB-208: Recall & Extension Orchestration
 > Repository: `ajanardhanan/aws-serverless-fines-worker-sample` | SME: Fines Ledger SME (@fines-codeowners) | Domain: ledger (async-worker)
 
 ## Interfaces & Events
