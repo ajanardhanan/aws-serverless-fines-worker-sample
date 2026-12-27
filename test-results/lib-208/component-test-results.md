@@ -7,17 +7,17 @@
 | **Source Modified** | `src/index.ts` |
 | **Component Test File** | `tests/component/lib-208.component.test.ts` |
 | **DryDock Sandbox** | `lib-208` (https://drydock-deploy-platform-421581751516.us-central1.run.app) |
-| **Executed At** | 2026-12-27T01:41:03.470Z |
-| **Result** | **0 Passed / 1 Failed** (607ms) |
+| **Executed At** | 2026-12-27T01:42:12.033Z |
+| **Result** | **0 Passed / 1 Failed** (520ms) |
 
 ## Executed Test Cases
 | Suite | Test Case | Status | Duration |
 |---|---|---|---|
-| Component Test (node --test) | aws-serverless-fines-worker-sample: tests/service.test.ts + tests/component/lib-208.component.test.ts | **FAIL** | 607ms |
+| Component Test (node --test) | aws-serverless-fines-worker-sample: tests/service.test.ts + tests/component/lib-208.component.test.ts | **FAIL** | 520ms |
 
 ## Raw `node --test` Runner Output
 ```text
-file:///tmp/sdd-repo-aws-serverless-fines-worker-sample-1798335669096-0d6b/src/index.ts:270
+file:///tmp/sdd-repo-aws-serverless-fines-worker-sample-1798335738149-09f5/src/index.ts:270
 export function evaluateLIB208Policy(input                   )                     {
        ^
 
@@ -34,8 +34,8 @@ SyntaxError: Identifier 'evaluateLIB208Policy' has already been declared
     at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
 
 Node.js v24.24.0
-✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798335669096-0d6b/tests/component/lib-208.component.test.ts (478.51655ms)
-file:///tmp/sdd-repo-aws-serverless-fines-worker-sample-1798335669096-0d6b/src/index.ts:270
+✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798335738149-09f5/tests/component/lib-208.component.test.ts (329.633654ms)
+file:///tmp/sdd-repo-aws-serverless-fines-worker-sample-1798335738149-09f5/src/index.ts:270
 export function evaluateLIB208Policy(input                   )                     {
        ^
 
@@ -52,7 +52,7 @@ SyntaxError: Identifier 'evaluateLIB208Policy' has already been declared
     at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
 
 Node.js v24.24.0
-✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798335669096-0d6b/tests/service.test.ts (478.154254ms)
+✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798335738149-09f5/tests/service.test.ts (334.801759ms)
 ℹ tests 2
 ℹ suites 0
 ℹ pass 0
@@ -60,15 +60,15 @@ Node.js v24.24.0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 502.888194
+ℹ duration_ms 444.35912
 
 ✖ failing tests:
 
 test at tests/component/lib-208.component.test.ts:1:1
-✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798335669096-0d6b/tests/component/lib-208.component.test.ts (478.51655ms)
+✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798335738149-09f5/tests/component/lib-208.component.test.ts (329.633654ms)
   'test failed'
 
 test at tests/service.test.ts:1:1
-✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798335669096-0d6b/tests/service.test.ts (478.154254ms)
+✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798335738149-09f5/tests/service.test.ts (334.801759ms)
   'test failed'
 ```
