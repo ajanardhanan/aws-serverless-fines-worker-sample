@@ -7,84 +7,35 @@
 | **Source Modified** | `src/index.ts` |
 | **Component Test File** | `tests/component/2026-021.component.test.ts` |
 | **DryDock Sandbox** | `2026-021` (https://drydock-deploy-platform-421581751516.us-central1.run.app) |
-| **Executed At** | 2026-12-27T01:22:42.504Z |
-| **Result** | **0 Passed / 1 Failed** (226ms) |
+| **Executed At** | 2026-12-27T01:23:42.764Z |
+| **Result** | **5 Passed / 0 Failed** (253ms) |
 
 ## Executed Test Cases
 | Suite | Test Case | Status | Duration |
 |---|---|---|---|
-| Component Test (node --test) | aws-serverless-fines-worker-sample: tests/service.test.ts + tests/component/2026-021.component.test.ts | **FAIL** | 226ms |
+| Component Test (node --test) | R-FINES-01: should return book as available if no reservations | **PASS** | 1ms |
+| Component Test (node --test) | R-FINES-02: should return book as unavailable if reserved | **PASS** | 0ms |
+| Component Test (node --test) | R-FINES-03: should return book as available if not in reservations | **PASS** | 0ms |
+| Component Test (node --test) | R-FINES-04: should handle multiple reservations correctly | **PASS** | 0ms |
+| Existing Repo Regression | propagates sandbox_id into DynamoDB table, CockroachDB logical DB, and outbound SNS event | **PASS** | 2ms |
 
 ## Raw `node --test` Runner Output
 ```text
-node:internal/modules/run_main:107
-    triggerUncaughtException(
-    ^
-
-file:///tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334570401-66de/src/index.ts:192
-// =============================================================================
-export interface 2026021PolicyInput {
-       ^^^^^^^^^
-  correlationId: string;
-
-SyntaxError [ERR_INVALID_TYPESCRIPT_SYNTAX]: Expected '{', got 'interface'
-    at parseTypeScript (node:internal/modules/typescript:72:36)
-    at processTypeScriptCode (node:internal/modules/typescript:146:42)
-    at stripTypeScriptModuleTypes (node:internal/modules/typescript:215:22)
-    at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:680:29)
-    at #translate (node:internal/modules/esm/loader:438:20)
-    at afterLoad (node:internal/modules/esm/loader:506:29)
-    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
-    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
-    at afterResolve (node:internal/modules/esm/loader:611:52)
-    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12) {
-  code: 'ERR_INVALID_TYPESCRIPT_SYNTAX'
-}
-
-Node.js v24.24.0
-✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334570401-66de/tests/component/2026-021.component.test.ts (158.51922ms)
-node:internal/modules/run_main:107
-    triggerUncaughtException(
-    ^
-
-file:///tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334570401-66de/src/index.ts:192
-// =============================================================================
-export interface 2026021PolicyInput {
-       ^^^^^^^^^
-  correlationId: string;
-
-SyntaxError [ERR_INVALID_TYPESCRIPT_SYNTAX]: Expected '{', got 'interface'
-    at parseTypeScript (node:internal/modules/typescript:72:36)
-    at processTypeScriptCode (node:internal/modules/typescript:146:42)
-    at stripTypeScriptModuleTypes (node:internal/modules/typescript:215:22)
-    at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:680:29)
-    at #translate (node:internal/modules/esm/loader:438:20)
-    at afterLoad (node:internal/modules/esm/loader:506:29)
-    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
-    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
-    at afterResolve (node:internal/modules/esm/loader:611:52)
-    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12) {
-  code: 'ERR_INVALID_TYPESCRIPT_SYNTAX'
-}
-
-Node.js v24.24.0
-✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334570401-66de/tests/service.test.ts (150.637092ms)
-ℹ tests 2
-ℹ suites 0
-ℹ pass 0
-ℹ fail 2
+▶ Book Availability Calculation
+  ✔ R-FINES-01: should return book as available if no reservations (1.166354ms)
+  ✔ R-FINES-02: should return book as unavailable if reserved (0.16015ms)
+  ✔ R-FINES-03: should return book as available if not in reservations (0.103347ms)
+  ✔ R-FINES-04: should handle multiple reservations correctly (0.117749ms)
+✔ Book Availability Calculation (2.817947ms)
+▶ fines-worker standalone processing
+  ✔ propagates sandbox_id into DynamoDB table, CockroachDB logical DB, and outbound SNS event (2.003085ms)
+✔ fines-worker standalone processing (2.932333ms)
+ℹ tests 5
+ℹ suites 2
+ℹ pass 5
+ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 169.172363
-
-✖ failing tests:
-
-test at tests/component/2026-021.component.test.ts:1:1
-✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334570401-66de/tests/component/2026-021.component.test.ts (158.51922ms)
-  'test failed'
-
-test at tests/service.test.ts:1:1
-✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334570401-66de/tests/service.test.ts (150.637092ms)
-  'test failed'
+ℹ duration_ms 194.797957
 ```
