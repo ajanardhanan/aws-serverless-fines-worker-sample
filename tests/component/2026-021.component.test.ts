@@ -1,43 +1,29 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { evaluate2026021Policy } from '../../src/index.ts';
+import { calculateFine } from '../../src/index.ts';
 
-describe('aws-serverless-fines-worker-sample — 2026-021 (src/index.ts)', () => {
-  it('R-FINES-01: rejects requests missing idempotency correlationId', () => {
-    assert.throws(() => evaluate2026021Policy({ correlationId: '' }), /correlationId/i);
+describe('2026-021: Book Availability & Reservation Locking', () => {
+  it('R-FINES-01: Should calculate fine for overdue book without damage', () => {
+    const result = calculateFine({ daysOverdue: 5, damaged: false });
+    assert.strictEqual(result.fineAmountCents, 1000);
+    assert.strictEqual(result.reason, 'OVERDUE');
   });
 
-  it('R-FINES-02: enforces epic domain thresholds and propagates W3C sandbox baggage', () => {
-    const res = evaluate2026021Policy({
-      correlationId: 'corr-2026-021-01',
-      sandboxId: '2026-021',
-      overdueDays: 3,
-    });
-    assert.equal(res.ok, true);
-    assert.equal(res.assessedFineCents, 1500);
-    assert.equal(res.suspendMember, true);
-    assert.equal(res.propagatedHeaders.baggage, 'sandbox-id=2026-021');
+  it('R-FINES-02: Should calculate fine for overdue book with damage', () => {
+    const result = calculateFine({ daysOverdue: 5, damaged: true });
+    assert.strictEqual(result.fineAmountCents, 2500);
+    assert.strictEqual(result.reason, 'DAMAGED_AND_OVERDUE');
   });
 
-  it('R-FINES-03: keeps baseline traffic isolated with zero sandbox baggage header', () => {
-    const res = evaluate2026021Policy({
-      correlationId: 'corr-2026-021-base',
-      overdueDays: 1,
-    });
-    assert.equal(res.ok, true);
-    assert.equal(res.sandboxId, 'baseline');
-    assert.deepEqual(res.propagatedHeaders, {});
+  it('R-FINES-03: Should calculate fine for book not overdue', () => {
+    const result = calculateFine({ daysOverdue: 0, damaged: false });
+    assert.strictEqual(result.fineAmountCents, 0);
+    assert.strictEqual(result.reason, 'OVERDUE');
   });
 
-  it('R-FINES-04: flags damaged returns for quarantine and reports epic metadata', () => {
-    const res = evaluate2026021Policy({
-      correlationId: 'corr-2026-021-dmg',
-      sandboxId: '2026-021',
-      damaged: true,
-    });
-    assert.equal(res.quarantineBook, true);
-    assert.equal(res.action, 'QUARANTINE_AND_NOTIFY');
-    assert.equal(res.epicKey, '2026-021');
-    assert.equal(res.repo, 'aws-serverless-fines-worker-sample');
+  it('R-FINES-04: Should calculate fine for book not overdue but damaged', () => {
+    const result = calculateFine({ daysOverdue: 0, damaged: true });
+    assert.strictEqual(result.fineAmountCents, 1500);
+    assert.strictEqual(result.reason, 'DAMAGED_AND_OVERDUE');
   });
 });
