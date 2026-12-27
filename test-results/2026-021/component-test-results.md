@@ -7,13 +7,13 @@
 | **Source Modified** | `src/index.ts` |
 | **Component Test File** | `tests/component/2026-021.component.test.ts` |
 | **DryDock Sandbox** | `2026-021` (https://drydock-deploy-platform-421581751516.us-central1.run.app) |
-| **Executed At** | 2026-12-27T01:27:44.521Z |
-| **Result** | **0 Passed / 1 Failed** (236ms) |
+| **Executed At** | 2026-12-27T01:28:37.416Z |
+| **Result** | **0 Passed / 1 Failed** (257ms) |
 
 ## Executed Test Cases
 | Suite | Test Case | Status | Duration |
 |---|---|---|---|
-| Component Test (node --test) | aws-serverless-fines-worker-sample: tests/service.test.ts + tests/component/2026-021.component.test.ts | **FAIL** | 236ms |
+| Component Test (node --test) | aws-serverless-fines-worker-sample: tests/service.test.ts + tests/component/2026-021.component.test.ts | **FAIL** | 257ms |
 
 ## Raw `node --test` Runner Output
 ```text
@@ -21,7 +21,7 @@ node:internal/modules/run_main:107
     triggerUncaughtException(
     ^
 
-file:///tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334871612-2e0a/src/index.ts:192
+file:///tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334924469-9261/src/index.ts:192
 // =============================================================================
 export interface 2026021PolicyInput {
        ^^^^^^^^^
@@ -42,12 +42,12 @@ SyntaxError [ERR_INVALID_TYPESCRIPT_SYNTAX]: Expected '{', got 'interface'
 }
 
 Node.js v24.24.0
-✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334871612-2e0a/tests/component/2026-021.component.test.ts (166.554899ms)
+✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334924469-9261/tests/component/2026-021.component.test.ts (145.448266ms)
 node:internal/modules/run_main:107
     triggerUncaughtException(
     ^
 
-file:///tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334871612-2e0a/src/index.ts:192
+file:///tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334924469-9261/src/index.ts:192
 // =============================================================================
 export interface 2026021PolicyInput {
        ^^^^^^^^^
@@ -68,7 +68,7 @@ SyntaxError [ERR_INVALID_TYPESCRIPT_SYNTAX]: Expected '{', got 'interface'
 }
 
 Node.js v24.24.0
-✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334871612-2e0a/tests/service.test.ts (160.362462ms)
+✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334924469-9261/tests/service.test.ts (142.53935ms)
 ℹ tests 2
 ℹ suites 0
 ℹ pass 0
@@ -76,15 +76,15 @@ Node.js v24.24.0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 178.740681
+ℹ duration_ms 161.207164
 
 ✖ failing tests:
 
 test at tests/component/2026-021.component.test.ts:1:1
-✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334871612-2e0a/tests/component/2026-021.component.test.ts (166.554899ms)
+✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334924469-9261/tests/component/2026-021.component.test.ts (145.448266ms)
   'test failed'
 
 test at tests/service.test.ts:1:1
-✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334871612-2e0a/tests/service.test.ts (160.362462ms)
+✖ /tmp/sdd-repo-aws-serverless-fines-worker-sample-1798334924469-9261/tests/service.test.ts (142.53935ms)
   'test failed'
 ```
